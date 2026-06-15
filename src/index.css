@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-dark-100 font-sans overflow-hidden select-none;
+  }
+}
+
+/* Custom premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-800 rounded-full hover:bg-dark-700 transition-colors;
+}
+
+/* Canvas Grid Background */
+.canvas-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+}
+
+.canvas-grid-light {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, #cbd5e1 1.2px, transparent 1.2px);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  @apply bg-dark-900/80 backdrop-blur-md border border-dark-800/60;
+}
+
+.glass-input {
+  @apply bg-dark-950/60 border border-dark-800 focus:border-primary-500/70 focus:outline-none transition-all duration-200;
+}
+
+/* Drag selection box styling */
+.selection-box {
+  border: 1px dashed #6366f1;
+  background-color: rgba(99, 102, 241, 0.08);
+}
+
+/* Smart Guides / Snap Alignment Indicators */
+.snap-guide-x {
+  border-left: 1px dashed #ec4899;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.snap-guide-y {
+  border-top: 1px dashed #ec4899;
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Cursors pulsing animation */
+@keyframes cursor-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.cursor-pulse-element {
+  animation: cursor-pulse 2s infinite ease-in-out;
+}
